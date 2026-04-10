@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Game 😈</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffd6dc;
+    margin-top: 80px;
+    overflow: hidden;
+}
+
+h1 { color: #b3003c; }
+
+.btn {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+}
+
+.yes-button {
+    background-color: green;
+    color: white;
+}
+
+.no-button {
+    background-color: red;
+    color: white;
+}
+
+#progress {
+    width: 0%;
+    height: 10px;
+    background: green;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Eliza can you send me your finest and sexiest pic of yourself?</h1>
+
+<button class="btn yes-button" onclick="handleYesClick()">Yes 😏</button>
+<button class="btn no-button">No 😅</button>
+
+<p id="response"></p>
+
+<div id="progress"></div>
+
+<script>
+let messages = [
+    "You really said no? 😭",
+    "That hurt... not gonna lie 💔",
+    "I thought we had something 😔",
+    "Wow… okay I see how it is 😤",
+    "You’re actually serious?? 😳"
+];
+
+let messageIndex = 0;
+let progress = 0;
+
+// Typing effect
+function typeText(text, element, speed=40) {
+    element.innerHTML = "";
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+// NO button runs away
+const noBtn = document.querySelector(".no-button");
+noBtn.addEventListener("mouseover", function() {
+    this.style.position = "absolute";
+    this.style.top = Math.random() * window.innerHeight + "px";
+    this.style.left = Math.random() * window.innerWidth + "px";
+});
+
+// Clicking NO (if she somehow manages 😂)
+noBtn.addEventListener("click", function() {
+    let response = document.getElementById("response");
+
+    typeText(messages[messageIndex], response);
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    // grow YES button
+    let yesBtn = document.querySelector(".yes-button");
+    let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size * 1.4) + "px";
+
+    // progress bar trap
+    progress += 25;
+    document.getElementById("progress").style.width = progress + "%";
+
+    if (progress >= 100) {
+        handleYesClick();
+    }
+
+    // random system warning
+    if (Math.random() < 0.3) {
+        alert("⚠️ Error: 'No' button is temporarily unavailable");
+    }
+});
+
+// YES CLICK
+function handleYesClick() {
+
+    // fake upload screen
+    document.body.innerHTML = `
+        <h1>Uploading... 📤</h1>
+        <p>Please wait 😏</p>
+    `;
+
+    setTimeout(() => {
+        document.body.innerHTML = `
+            <h1>Yesss!! 😍🔥</h1>
+            <p>Opening WhatsApp... 😏</p>
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250">
+        `;
+
+        setTimeout(() => {
+            window.location.href = "https://wa.me/265897454886?text=I%20tried%20pressing%20no%20but%20it%20wouldn%E2%80%99t%20work%20😂%20so%20here%20are%20my%20pictures%20😭🔥";
+        }, 2000);
+
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
